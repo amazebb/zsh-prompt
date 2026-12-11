@@ -184,7 +184,7 @@ _setup_prompt() {
             nn=$(M nl)
             (( lvl > 1 )) && nn+=":$lvl"
             _esc "$nn"
-            nn=" $REPLY "
+            nn=" $REPLY"
         fi
         _ZZ_STATE[nn]=$nn
         # nnn first, then ssh (or the local user), then the path
