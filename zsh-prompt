@@ -148,6 +148,10 @@ _setup_prompt() {
     # Kernel name and version of the running OS (uname -sr), not $OSTYPE,
     # which is the OS zsh was built on: e.g. "Darwin 24.6.0".
     [[ -z $SSH_TTY ]] && export LC_OS="$(uname -sr)" LC_TERM_PROGRAM=$TERM_PROGRAM
+    # nnn level, forwarded the same way so the nnn segment survives ssh.
+    if [[ -z $SSH_TTY ]]; then
+        if [[ $NNNLVL == <1-> ]]; then export LC_NNNLVL=$NNNLVL; else unset LC_NNNLVL; fi
+    fi
 
     # Terminal.app before macOS 26 (darwin 25). Regex, not arithmetic,
     # since LC_OS may come from the ssh client.
@@ -174,11 +178,11 @@ _setup_prompt() {
     }
 
     _sec_user() {
-        local uh='%n@%m' nn=
+        local uh='%n@%m' nn= lvl=${NNNLVL:-$LC_NNNLVL}
         # Shell launched from nnn: it exports NNNLVL (1 = first level, 2 = nnn inside it)
-        if [[ ${_ZZ_PROMPT[nv]} != off && $NNNLVL == <1-> ]]; then
+        if [[ ${_ZZ_PROMPT[nv]} != off && $lvl == <1-> ]]; then
             nn=$(M nl)
-            (( NNNLVL > 1 )) && nn+=":$NNNLVL"
+            (( lvl > 1 )) && nn+=":$lvl"
             _esc "$nn"
             nn=" $REPLY "
         fi

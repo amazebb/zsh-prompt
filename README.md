@@ -8,7 +8,8 @@ indicators.
 
 In a shell launched from [nnn](https://github.com/jarun/nnn) (`!` or Ctrl+]) a
 segment before the path shows `nnn`, or `nnn:2` when nested, taken from the
-`NNNLVL` variable nnn exports.
+`NNNLVL` variable nnn exports. Over ssh it stays, via `LC_NNNLVL`, which the
+prompt exports locally and ssh forwards (`SendEnv`/`AcceptEnv LC_*`).
 
 ## Install
 
