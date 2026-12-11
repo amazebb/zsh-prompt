@@ -7,7 +7,7 @@ status integration, Python virtual environment display, and command exit status
 indicators.
 
 In a shell launched from [nnn](https://github.com/jarun/nnn) (`!` or Ctrl+]) a
-segment before the path shows `nnn`, or `nnn:2` when nested, taken from the
+segment before the path shows `n3`, or `n3:2` when nested, before the ssh segment, taken from the
 `NNNLVL` variable nnn exports. Over ssh it stays, via `LC_NNNLVL`, which the
 prompt exports locally and ssh forwards (`SendEnv`/`AcceptEnv LC_*`).
 

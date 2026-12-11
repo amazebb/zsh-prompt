@@ -26,7 +26,7 @@ _ZZ_PROMPT=(
     [sb]='#6f42c1'   # (K) Ssh user@host
     [sv]='host'      # Ssh segment: 'host' (user@host), 'ip' (user@server ip), 'off' (glyph only)
     [nv]='on'        # Nnn segment (shell launched from nnn, NNNLVL set): 'on' or 'off'
-    [nl]='nnn'       # Nnn segment label; nested levels show 'label:level'
+    [nl]='n3'        # Nnn segment label; nested levels show 'label:level'
     [nb]='#b85c00'   # (K) Nnn segment
  
     ### Git
@@ -187,6 +187,13 @@ _setup_prompt() {
             nn=" $REPLY "
         fi
         _ZZ_STATE[nn]=$nn
+        # nnn first, then ssh (or the local user), then the path
+        local m=f
+        if [[ -n $nn ]]; then
+            P nb f
+            _ZZ_OUT+=$nn
+            m=trail
+        fi
         if [[ -n "$SSH_CLIENT" || -n "$SSH_TTY" ]]; then
             # SSH_CONNECTION: client ip, client port, server ip, server port
             if [[ ${_ZZ_PROMPT[sv]} == off ]]; then
@@ -195,23 +202,11 @@ _setup_prompt() {
                 _esc "${${=SSH_CONNECTION}[3]}"
                 uh="%n@$REPLY"
             fi
-            P sb f
+            P sb $m
             _ZZ_OUT+="$(M ssh)$uh"
-            if [[ -n $nn ]]; then
-                P nb trail
-                _ZZ_OUT+=$nn
-            fi
-            P b trail
-        elif [[ -n $nn ]]; then
-            if [[ -n "$(M u)" ]]; then
-                _ZZ_OUT+="$(M u)"
-                P nb trail
-            else
-                P nb f
-            fi
-            _ZZ_OUT+=$nn
             P b trail
         else
+            [[ -n $nn ]] && P b trail
             _ZZ_OUT+="$(M u)"
         fi
     }
